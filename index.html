@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="ECLIPSE AIM LAB. Flick y tracking en una arena simple, negra y rápida.">
+  <title>ECLIPSE AIM LAB</title>
+  <link rel="icon" href="assets/eclipse-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="intro" id="intro" aria-label="Carga de ECLIPSE AIM LAB">
+    <div class="eclipse-loader" aria-hidden="true">
+      <img class="intro-mark" src="assets/eclipse-mark.svg" alt="">
+      <span class="eclipse-rays"></span>
+      <span class="eclipse-ring"></span>
+      <span class="eclipse-shadow"></span>
+      <span class="eclipse-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="intro-title" aria-label="ECLIPSE">ECLIPSE</div>
+  </section>
+
+  <div class="app-shell" id="appShell" aria-hidden="true">
+    <header class="home-header">
+      <a class="brand" href="#" aria-label="ECLIPSE AIM LAB"><img src="assets/eclipse-mark.svg" alt=""><span>ECLIPSE <b>AIM LAB</b></span></a>
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="true" aria-label="Apagar música de fondo">♫ MÚSICA · ON</button>
+      <div class="home-actions"><button class="home-action" id="openSettings" type="button" title="Abrir ajustes · S">AJUSTES <kbd>S</kbd></button><button class="home-action" id="openShortcuts" type="button" title="Ver atajos · ?">ATAJOS <kbd>?</kbd></button></div>
+      <div class="home-score" aria-live="polite"><span class="score-label">PUNTUACIÓN PERSONAL</span><strong id="homeScore">0</strong><span class="record-toast" id="recordToast">NUEVA MARCA</span></div>
+    </header>
+    <main class="home">
+      <section class="home-intro">
+        <p class="eyebrow">ENTRENAMIENTO DE PUNTERÍA</p>
+        <h1>Apunta.<br><span>Mejora.</span></h1>
+        <p class="home-copy">Elige un ejercicio. Entra al campo. Hazlo mejor que la última vez.</p>
+      </section>
+      <button class="editor-launch" id="openEditor" type="button" title="Abrir editor · E"><span class="editor-launch-icon">＋</span><span><b>CREA TU ENTRENAMIENTO <kbd>E</kbd></b><small>Diseña un flick o un tracking y guárdalo en tu biblioteca.</small></span><span class="editor-launch-arrow">→</span></button>
+      <section class="training-list" aria-label="Entrenamientos">
+        <article class="training-group">
+          <div class="group-heading"><h2>Flick</h2><span>4 EJERCICIOS</span></div>
+          <button class="training-row" data-drill="flick-single"><span class="row-mark">○</span><span><b>One Tap</b><small>Un objetivo nuevo en cada impacto.</small></span><span class="row-arrow"><kbd>1</kbd> ↗</span></button>
+          <button class="training-row" data-drill="flick-five"><span class="row-mark">○</span><span><b>Five Pack</b><small>Rompe cinco y aparece otra tanda.</small></span><span class="row-arrow"><kbd>2</kbd> ↗</span></button>
+          <button class="training-row" data-drill="grid-shot"><span class="row-mark">▦</span><span><b>Grid Shot</b><small>Nueve objetivos; completa la cuadrícula una y otra vez.</small></span><span class="row-arrow"><kbd>3</kbd> ↗</span></button>
+          <button class="training-row" data-drill="flick-3x3"><span class="row-mark">▦</span><span><b>3×3</b><small>Tres objetivos saltan entre nueve posiciones.</small></span><span class="row-arrow"><kbd>4</kbd> ↗</span></button>
+        </article>
+        <article class="training-group">
+          <div class="group-heading"><h2>Tracking</h2><span>2 EJERCICIOS</span></div>
+          <button class="training-row" data-drill="track-strafe"><span class="row-mark">↗</span><span><b>Strafe / Vector</b><small>Trayectos rectos, rápidos y con rebotes.</small></span><span class="row-arrow"><kbd>5</kbd> ↗</span></button>
+          <button class="training-row" data-drill="track-wave"><span class="row-mark">〰</span><span><b>Freeform / Drift</b><small>Ruta impredecible, esquinas y rebotes con inercia.</small></span><span class="row-arrow"><kbd>6</kbd> ↗</span></button>
+        </article>
+      </section>
+      <section class="custom-library hidden" id="customLibrary" aria-label="Entrenamientos personalizados">
+        <div class="group-heading"><h2>Tus creaciones</h2><span id="customCount">0 EJERCICIOS</span></div>
+        <div class="custom-library-list" id="customLibraryList"></div>
+      </section>
+      <footer class="home-footer"><nav class="profile-links" aria-label="Perfiles de Roblox"><a href="https://www.roblox.com/es/users/1635133689/profile" target="_blank" rel="noreferrer">xBL41Sx</a><a href="https://www.roblox.com/es/users/1012028559/profile" target="_blank" rel="noreferrer">016</a><a href="https://www.roblox.com/es/users/7516908034/profile" target="_blank" rel="noreferrer">purpled</a><a href="https://www.roblox.com/es/users/2221535493/profile" target="_blank" rel="noreferrer">shadow</a></nav><span>CRÉDITOS · xBL41Sx · 016 · shadow · purpled</span></footer>
+    </main>
+  </div>
+
+  <div class="editor-backdrop utility-backdrop hidden" id="homeSettingsModal" role="presentation">
+    <section class="utility-panel" role="dialog" aria-modal="true" aria-labelledby="homeSettingsTitle">
+      <header class="editor-header"><div><p class="eyebrow">ACCESO RÁPIDO · <kbd>S</kbd></p><h2 id="homeSettingsTitle">Ajustes de sesión</h2></div><button class="editor-close" data-utility-close="settings" type="button" aria-label="Cerrar ajustes">×</button></header>
+      <div class="utility-content">
+        <div class="control-field utility-row"><span>VELOCIDAD <kbd>− / +</kbd></span><div class="button-set"><button class="choice-button" data-speed="slow" type="button">LENTO</button><button class="choice-button" data-speed="fast" type="button">RÁPIDO</button></div></div>
+        <div class="control-field utility-row"><span>TAMAÑO <kbd>[ / ]</kbd></span><div class="button-set"><button class="choice-button" data-size="small" type="button">PEQUEÑO</button><button class="choice-button" data-size="medium" type="button">MEDIANO</button><button class="choice-button" data-size="large" type="button">GRANDE</button></div></div>
+        <label class="utility-sensitivity"><span>SENSIBILIDAD 3D · TAMBIÉN USA LAS FLECHAS</span><input id="homeSensitivity" type="range" min="0.1" max="2" step="0.1" value="0.5"><output id="homeSensitivityValue">0.5</output></label>
+        <p class="utility-note">Los cambios se aplican al instante y se guardan en este dispositivo. Puedes volver a ajustarlos durante el entrenamiento.</p>
+        <button class="plain-button inverse-button utility-done" data-utility-close="settings" type="button">LISTO</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="editor-backdrop utility-backdrop hidden" id="shortcutsModal" role="presentation">
+    <section class="utility-panel shortcuts-panel" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+      <header class="editor-header"><div><p class="eyebrow">ACCESIBILIDAD · <kbd>F1</kbd> O <kbd>?</kbd></p><h2 id="shortcutsTitle">Atajos del teclado</h2></div><button class="editor-close" data-utility-close="shortcuts" type="button" aria-label="Cerrar atajos">×</button></header>
+      <div class="shortcut-list">
+        <div><strong>INICIO</strong><span><kbd>1</kbd>–<kbd>6</kbd> Abrir el ejercicio numerado · <kbd>E</kbd> Editor · <kbd>S</kbd> Ajustes</span></div>
+        <div><strong>SESIÓN</strong><span><kbd>Espacio</kbd> Empezar · <kbd>R</kbd> Reiniciar · <kbd>Esc</kbd> Volver al inicio</span></div>
+        <div><strong>CONTROLES</strong><span><kbd>−</kbd> Lento · <kbd>+</kbd> Rápido · <kbd>[</kbd>/<kbd>]</kbd> Tamaño · <kbd>V</kbd> Cambiar 2D/3D</span></div>
+        <div><strong>3D</strong><span>Sensibilidad con el deslizador · Zoom con la rueda o los botones de pantalla</span></div>
+        <p class="utility-note">Cada tarjeta muestra su número. Los botones también indican su tecla; los controles deslizantes conservan las flechas del teclado.</p>
+        <button class="plain-button inverse-button utility-done" data-utility-close="shortcuts" type="button">ENTENDIDO</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="editor-backdrop hidden" id="editorModal" role="presentation">
+    <section class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <header class="editor-header"><div><p class="eyebrow">LABORATORIO PERSONAL</p><h2 id="editorTitle">Crea tu entrenamiento</h2></div><button class="editor-close" id="editorClose" type="button" aria-label="Cerrar editor">×</button></header>
+      <div class="editor-layout">
+        <form class="editor-controls" id="editorForm">
+          <input id="editorId" type="hidden">
+          <label class="editor-field"><span>NOMBRE</span><input id="editorName" maxlength="32" value="Mi entrenamiento" required></label>
+          <label class="editor-field"><span>NOMBRE DEL OBJETIVO</span><input id="editorTargetName" maxlength="24" placeholder="Ej. Luna"></label>
+          <div class="editor-field icon-field"><span>ICONO DEL EJERCICIO · TARJETA HOME</span><div class="icon-picker" id="editorIconPicker" role="group" aria-label="Elige un icono para identificar el ejercicio"></div></div>
+          <div class="editor-field"><span>TIPO DE EJERCICIO</span><div class="button-set"><button class="choice-button selected" data-editor-type="FLICK" type="button">FLICK</button><button class="choice-button" data-editor-type="TRACKING" type="button">TRACKING</button></div></div>
+          <div class="editor-field"><span>VISTA DISPONIBLE</span><div class="button-set"><button class="choice-button selected" data-editor-mode="both" type="button">2D + 3D</button><button class="choice-button" data-editor-mode="2d" type="button">2D</button><button class="choice-button" data-editor-mode="3d" type="button">3D</button></div></div>
+          <label class="editor-field"><span>RECORRIDO</span><select id="editorMovement"><option value="freeform">Libre aleatorio</option><option value="linear">Recto con rebotes</option><option value="diagonal-x">Cruce en X</option><option value="diagonal-y">Cruce en Y</option><option value="orbit">Órbita amplia</option><option value="wave">Onda variable</option><option value="drawn">Mi ruta dibujada</option><option value="static">Quieto · solo flick</option></select></label>
+          <label class="editor-field"><span>OBJETIVOS EN CAMPO <output id="editorCountValue">1</output></span><input id="editorCount" type="range" min="1" max="8" value="1"></label>
+          <label class="editor-field"><span>VELOCIDAD <output id="editorSpeedValue">260</output></span><input id="editorSpeed" type="range" min="60" max="520" value="260"></label>
+          <label class="editor-field"><span>VARIACIÓN ALEATORIA <output id="editorRandomValue">65%</output></span><input id="editorRandom" type="range" min="0" max="100" value="65"></label>
+          <label class="editor-field"><span>INERCIA <output id="editorInertiaValue">72%</output></span><input id="editorInertia" type="range" min="0" max="100" value="72"></label>
+          <label class="editor-field"><span>GRAVEDAD <output id="editorGravityValue">12%</output></span><input id="editorGravity" type="range" min="0" max="100" value="12"></label>
+          <label class="editor-field"><span>REAPARICIÓN TRAS IMPACTO <output id="editorSpawnValue">0.25 s</output></span><input id="editorSpawn" type="range" min="0" max="2000" step="50" value="250"></label>
+          <div class="editor-form-actions"><button class="plain-button" id="drawRoute" type="button">✎ DIBUJAR RUTA</button><button class="plain-button inverse-button" type="submit">GUARDAR EJERCICIO</button></div>
+        </form>
+        <aside class="editor-stage-wrap"><div class="editor-stage-heading"><div><span class="eyebrow">MAPA DE REFERENCIA</span><strong id="editorStageMode">VISTA 2D</strong></div><div class="editor-stage-tabs"><button class="selected" data-preview-mode="2d" type="button">2D</button><button data-preview-mode="3d" type="button">3D</button></div><span class="editor-live-dot">● EN VIVO</span></div><canvas id="editorPreview" width="720" height="420" aria-label="Vista previa del recorrido del objetivo"></canvas><p class="editor-stage-note" id="editorStageNote">Dibuja una ruta sobre el mapa o elige un recorrido. Los ajustes se guardan en este dispositivo.</p><div class="editor-path-actions"><button class="plain-button" id="clearRoute" type="button">BORRAR RUTA</button><button class="plain-button" id="editorCancel" type="button">CANCELAR</button></div></aside>
+      </div>
+    </section>
+  </div>
+
+  <div class="editor-backdrop delete-backdrop hidden" id="deleteModal" role="presentation">
+    <section class="delete-panel" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <img src="assets/eclipse-mark.svg" alt="" class="delete-mark">
+      <p class="eyebrow">ECLIPSE · BIBLIOTECA PERSONAL</p>
+      <h2 id="deleteTitle">¿Borrar este entrenamiento?</h2>
+      <p class="delete-copy">Se eliminará <strong id="deleteName">este ejercicio</strong> y su récord guardado en este dispositivo.</p>
+      <div class="result-actions"><button class="plain-button" id="cancelDelete" type="button">CONSERVAR</button><button class="plain-button inverse-button" id="confirmDelete" type="button">BORRAR EJERCICIO</button></div>
+    </section>
+  </div>
+
+  <section class="game-layer hidden" id="gameLayer" role="dialog" aria-modal="true" aria-label="Entrenamiento">
+    <header class="game-header">
+      <div class="game-brand"><img src="assets/eclipse-mark.svg" alt=""><span>ECLIPSE AIM LAB</span></div>
+      <div class="game-title"><span id="gameCategory">FLICK</span><strong id="gameName">ONE TAP</strong><small id="gameTargetName" hidden></small></div>
+      <button class="plain-button exit-button" id="closeGame" title="Salir (Esc)">SALIR <span>×</span></button>
+    </header>
+    <main class="game-main">
+      <div class="game-metrics">
+        <div><span>PUNTOS</span><strong id="scoreValue">0</strong></div>
+        <div><span>PRECISIÓN</span><strong id="accuracyValue">—</strong></div>
+        <div><span>TIEMPO</span><strong id="timeValue">60</strong></div>
+      </div>
+      <div class="arena-wrap" id="arenaWrap">
+        <canvas id="arena" tabindex="0" aria-label="Campo de entrenamiento"></canvas>
+        <div class="mode-hint" id="modeHint">APUNTA Y HAZ CLIC</div>
+        <div class="arena-start" id="arenaCenter"><span id="arenaPrompt">LISTO CUANDO TÚ</span><button id="arenaStart" class="plain-button start-button">EMPEZAR</button></div>
+      </div>
+      <div class="control-bar">
+        <label class="control-field duration-field"><span>SESIÓN <kbd>↑ / ↓</kbd></span><select id="durationSelect"><option value="30">30 S</option><option value="60" selected>60 S</option><option value="90">90 S</option></select></label>
+        <div class="control-field"><span>VELOCIDAD <kbd>− / +</kbd></span><div class="button-set"><button class="choice-button" data-speed="slow">LENTO</button><button class="choice-button" data-speed="fast">RÁPIDO</button></div></div>
+        <div class="control-field"><span>OBJETIVO <kbd>[ / ]</kbd></span><div class="button-set"><button class="choice-button" data-size="small">PEQUEÑO</button><button class="choice-button selected" data-size="medium">MEDIANO</button><button class="choice-button" data-size="large">GRANDE</button></div></div>
+        <div class="control-field"><span>VISTA <kbd>V</kbd></span><div class="button-set"><button class="choice-button selected" data-mode="2d">2D</button><button class="choice-button" data-mode="3d">3D</button></div></div>
+        <div class="control-field three-d-controls"><span>SENS. ROBLOX <kbd>← / →</kbd></span><input id="cameraSensitivity" type="range" min="0.1" max="2" step="0.1" value="0.5"><output id="cameraSensitivityValue">0.5</output></div>
+        <div class="control-field three-d-controls zoom-controls"><span>ZOOM · RUEDA / BOTONES</span><button class="choice-button zoom-button" data-zoom="out" aria-label="Alejar cámara">−</button><button class="choice-button zoom-button" data-zoom="in" aria-label="Acercar cámara">+</button></div>
+        <button id="resetSession" class="plain-button reset-button">REINICIAR ↻</button>
+        <span class="escape-note">ESC SALIR · R REINICIAR · ESPACIO EMPEZAR · ? ATAJOS</span>
+      </div>
+    </main>
+  </section>
+
+  <div class="result-backdrop hidden" id="resultModal" role="presentation">
+    <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <img src="assets/eclipse-mark.svg" alt="" class="result-mark">
+      <p class="eyebrow" id="resultRecord">SESIÓN COMPLETADA</p>
+      <h2 id="resultTitle">Buen trabajo.</h2>
+      <div class="result-score"><span>PUNTOS</span><strong id="resultScore">0</strong></div>
+      <div class="result-details"><span>PRECISIÓN <b id="resultAccuracy">0%</b></span><span>IMPACTOS <b id="resultHits">0</b></span></div>
+      <div class="result-actions"><button id="playAgain" class="plain-button inverse-button">OTRA SESIÓN</button><button id="resultHome" class="plain-button">VOLVER AL INICIO</button></div>
+    </section>
+  </div>
+
+  <audio id="hitAudio" src="assets/eclipse-hit.mp3" preload="auto"></audio>
+  <audio id="homeMusic" src="assets/luna-loop.mp3" preload="auto" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
